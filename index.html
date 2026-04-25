@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Directo al Punto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0B1F3B; }
+        .swiss-border { border-top: 4px solid #2563EB; }
+        .input-focus:focus { outline: none; border-color: #2563EB; }
+        .rating-btn:checked + label { background-color: #2563EB; color: white; border-color: #2563EB; }
+        .spinner {
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%; border-top: 3px solid #fff;
+            width: 18px; height: 18px; animation: spin 1s linear infinite;
+            display: inline-block; margin-right: 8px; vertical-align: middle;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <div id="form-container" class="bg-white w-full max-w-2xl shadow-2xl overflow-hidden transition-all duration-500">
+        <!-- Header -->
+        <div class="swiss-border p-8 md:p-12 bg-white border-b border-gray-100">
+            <div class="flex flex-col gap-2 mb-6">
+                <span class="text-[10px] font-black uppercase tracking-widest text-blue-600">Mejora Continua</span>
+                <h1 class="text-3xl md:text-4xl font-black uppercase leading-none tracking-tighter text-[#0B1F3B]">
+                    FEEDBACK<br>Y MEJORA.
+                </h1>
+            </div>
+            <p class="text-gray-600 leading-relaxed max-w-md italic">
+                Tu honestidad ayuda a que "Directo al Punto" sea la mejor experiencia de aprendizaje posible.
+            </p>
+        </div>
+
+        <!-- Form -->
+        <form id="feedback-form" class="p-8 md:p-12 space-y-10">
+            
+            <!-- Course Selection -->
+            <section class="space-y-6">
+                <h2 class="text-xs font-black uppercase tracking-widest text-gray-400 border-b pb-2">01. Selección de Curso</h2>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold uppercase tracking-tight">¿En cuál curso participaste?</label>
+                    <select name="course_name" required class="border-b-2 border-gray-200 py-2 bg-transparent input-focus cursor-pointer">
+                        <option value="" disabled selected>Selecciona el curso</option>
+                        <option value="IA sin Enredos">IA sin Enredos</option>
+                        <option value="Procesos sin Enredos">Procesos sin Enredos (Próximamente)</option>
+                        <option value="Estrategia Digital">Estrategia Digital</option>
+                        <option value="Otro">Otro taller / charla</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Satisfaction -->
+            <section class="space-y-6">
+                <h2 class="text-xs font-black uppercase tracking-widest text-gray-400 border-b pb-2">02. Satisfacción</h2>
+                <div class="space-y-4">
+                    <label class="text-sm font-bold uppercase tracking-tight">Calificación general (1 al 5)</label>
+                    <div class="flex justify-between gap-2">
+                        <div class="flex-1"><input type="radio" name="rating" value="1" id="r1" class="hidden rating-btn" required><label for="r1" class="flex items-center justify-center border-2 border-gray-100 py-3 font-black cursor-pointer hover:bg-slate-50 transition-all">1</label></div>
+                        <div class="flex-1"><input type="radio" name="rating" value="2" id="r2" class="hidden rating-btn"><label for="r2" class="flex items-center justify-center border-2 border-gray-100 py-3 font-black cursor-pointer hover:bg-slate-50 transition-all">2</label></div>
+                        <div class="flex-1"><input type="radio" name="rating" value="3" id="r3" class="hidden rating-btn"><label for="r3" class="flex items-center justify-center border-2 border-gray-100 py-3 font-black cursor-pointer hover:bg-slate-50 transition-all">3</label></div>
+                        <div class="flex-1"><input type="radio" name="rating" value="4" id="r4" class="hidden rating-btn"><label for="r4" class="flex items-center justify-center border-2 border-gray-100 py-3 font-black cursor-pointer hover:bg-slate-50 transition-all">4</label></div>
+                        <div class="flex-1"><input type="radio" name="rating" value="5" id="r5" class="hidden rating-btn"><label for="r5" class="flex items-center justify-center border-2 border-gray-100 py-3 font-black cursor-pointer hover:bg-slate-50 transition-all">5</label></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Experience -->
+            <section class="space-y-8">
+                <h2 class="text-xs font-black uppercase tracking-widest text-gray-400 border-b pb-2">03. Experiencia</h2>
+                
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold uppercase tracking-tight">¿Qué fue lo que más te gustó?</label>
+                    <textarea name="liked_most" rows="2" required class="border-b-2 border-gray-200 py-2 input-focus transition-colors resize-none placeholder:text-gray-300" placeholder="Contenido, dinámica, etc..."></textarea>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold uppercase tracking-tight">¿Qué podríamos mejorar?</label>
+                    <textarea name="to_improve" rows="2" required class="border-b-2 border-gray-200 py-2 input-focus transition-colors resize-none placeholder:text-gray-300" placeholder="Puntos específicos de mejora..."></textarea>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold uppercase tracking-tight">Sugerencias de temas para futuros cursos</label>
+                    <textarea name="future_topics" rows="2" class="border-b-2 border-gray-200 py-2 input-focus transition-colors resize-none placeholder:text-gray-300" placeholder="¿Sobre qué más te gustaría aprender?"></textarea>
+                </div>
+            </section>
+
+            <!-- Interest in other courses -->
+            <section class="space-y-6">
+                <h2 class="text-xs font-black uppercase tracking-widest text-gray-400 border-b pb-2">04. Próximos Pasos</h2>
+                
+                <div class="space-y-4">
+                    <label class="text-sm font-bold uppercase tracking-tight block">¿Te gustaría recibir información de otros cursos?</label>
+                    <div class="flex items-center gap-6">
+                        <label class="flex items-center gap-2 cursor-pointer text-sm font-bold">
+                            <input type="radio" name="want_info" value="Sí" required onclick="document.getElementById('info-selection-box').classList.remove('hidden')" class="accent-blue-600"> Sí
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-sm font-bold">
+                            <input type="radio" name="want_info" value="No" onclick="document.getElementById('info-selection-box').classList.add('hidden')" class="accent-blue-600"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div id="info-selection-box" class="hidden animate-fade-in space-y-4">
+                    <label class="text-sm font-bold uppercase tracking-tight block">¿Sobre cuáles cursos te interesa recibir info?</label>
+                    <select name="info_selection" class="w-full border-b-2 border-gray-200 py-2 bg-transparent input-focus text-sm">
+                        <option value="Todos los cursos">Todos los cursos</option>
+                        <option value="IA Avanzada">IA Avanzada</option>
+                        <option value="Automatización de Procesos">Automatización de Procesos</option>
+                        <option value="Productividad Personal">Productividad Personal</option>
+                    </select>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <label class="text-sm font-bold uppercase tracking-tight block">¿Recomendarías este curso?</label>
+                    <div class="flex items-center gap-6">
+                        <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="radio" name="recommend" value="Sí" required> Sí</label>
+                        <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="radio" name="recommend" value="No"> No</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Optional Name -->
+            <section class="pt-4 border-t border-gray-50">
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] font-black uppercase tracking-widest text-gray-400">Nombre (Opcional)</label>
+                    <input type="text" name="name" placeholder="Tu nombre" class="border-b-2 border-gray-100 py-2 text-sm input-focus transition-colors">
+                </div>
+            </section>
+
+            <div class="pt-8">
+                <button type="submit" id="submit-btn" class="w-full bg-[#0B1F3B] hover:bg-blue-700 text-white font-black py-4 uppercase tracking-widest transition-all">
+                    Enviar Feedback →
+                </button>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="success-message" class="hidden p-12 text-center flex flex-col items-center justify-center min-h-[400px]">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-3xl font-black uppercase text-[#0B1F3B] mb-4">¡MUCHAS GRACIAS!</h2>
+            <p class="text-gray-600 max-w-sm">Tus respuestas han sido recibidas y me ayudan a seguir mejorando.</p>
+        </div>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyxKwPycSSlxym1ZGMPr7gA70hk8L4JYvgWKH0Rndw1oCaLwlp1SS9Eco4QvwGIz4PSAw/exec';
+        const form = document.getElementById('feedback-form');
+        const btn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> ENVIANDO...';
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    document.getElementById('feedback-form').classList.add('hidden');
+                    document.getElementById('success-message').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                })
+                .catch(error => {
+                    btn.disabled = false;
+                    btn.innerHTML = 'ERROR - REINTENTAR →';
+                    console.error('Error!', error.message);
+                });
+        });
+    </script>
+</body>
+</html>
